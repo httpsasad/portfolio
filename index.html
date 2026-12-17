@@ -2122,7 +2122,9 @@ fillMarquee("mq2", ["Flutter","React.js","PostgreSQL","Docker","Pandas","Hugging
     heroField = particleText(document.getElementById("heroCanvas"), {
       host: document.getElementById("home"), stars:true, step:6, stepSmall:4, radius:125,
       lines: function(W,H){
-        return [{ text:"ASAD", y: W <= 640 ? 186/H : .36, width: W <= 640 ? .94 : .9, spacing: W*.006 }];
+        /* mobile: sit lower, clear of the header and availability pill,
+           still behind the portrait and well above the PORTFOLIO type */
+        return [{ text:"ASAD", y: W <= 640 ? 252/H : .36, width: W <= 640 ? .94 : .9, spacing: W*.006 }];
       }
     });
   }
