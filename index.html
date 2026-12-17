@@ -186,6 +186,41 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 .modal-body p{color:var(--muted);margin-top:12px;font-size:15px}
 .modal-close{position:absolute;top:16px;right:16px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;font-size:19px;cursor:pointer}
 .modal-close:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* updates: open line, github card, search, process, teaching, faq */
+.open-line{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(34,211,238,.4);background:var(--cyan-dim);padding:9px 18px;border-radius:999px;margin-bottom:22px}
+.open-line::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.gh-card{display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px;margin:0 0 60px}
+.gh-card .gh-when{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;color:var(--faint);text-transform:uppercase}
+.gh-nums{display:flex;gap:44px;flex-wrap:wrap;margin-top:14px}
+.gh-nums div b{font-family:var(--display);font-size:38px;display:block;line-height:1}
+.gh-nums div span{color:var(--muted);font-size:12.5px;display:block;margin-top:6px}
+.proj-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:44px}
+.proj-tools .filters{margin-bottom:0}
+.search-box{position:relative;flex:1;min-width:240px;max-width:380px}
+.search-box input{width:100%;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:13px 20px 13px 46px;color:var(--text);font-family:var(--body);font-size:14.5px;outline:none;transition:.2s}
+.search-box input:focus{border-color:var(--cyan)}
+.search-box::before{content:"⌕";position:absolute;left:18px;top:50%;transform:translateY(-52%);color:var(--cyan);font-size:19px}
+.proj-count{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--faint);text-transform:uppercase}
+.proj-count b{color:var(--cyan);font-size:14px}
+.no-results{display:none;border:1px dashed var(--line2);border-radius:var(--radius);padding:52px 30px;text-align:center;color:var(--muted)}
+.no-results.show{display:block}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.step{background:var(--bg2);padding:36px 28px;transition:.3s}
+.step:hover{background:var(--card2)}
+.step .num{font-family:var(--display);font-size:52px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--cyan);line-height:1;display:block}
+.step h3{font-size:19px;margin-top:20px;line-height:1.35}
+.step p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.teach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.teach-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 32px;transition:.35s}
+.teach-card:hover{transform:translateY(-6px);border-color:rgba(34,211,238,.45)}
+.teach-card .num{font-family:var(--mono);color:var(--cyan);font-size:13px;letter-spacing:.2em}
+.teach-card h3{font-family:var(--display);font-size:30px;text-transform:uppercase;margin-top:14px;line-height:1.05}
+.teach-card p{color:var(--muted);font-size:15px;margin-top:14px}
+.faq .acc-head h3{font-family:var(--body);font-size:clamp(18px,2.4vw,24px);font-weight:600;text-transform:none;letter-spacing:0}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,1fr)}.teach-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}.gh-nums{gap:28px}}
 /* responsive */
 @media(max-width:960px){
   .grid{grid-template-columns:1fr}
@@ -238,6 +273,7 @@ footer{border-top:1px solid var(--line);padding:44px 0}
 <header class="hero" id="home">
   <canvas id="particles" aria-hidden="true"></canvas>
   <div class="wrap hero-in">
+    <div class="open-line rv in" data-en="OPEN TO AI/ML ROLES &amp; FREELANCE PROJECTS" data-ur="AI/ML ملازمتوں اور فری لانس پراجیکٹس کے لیے دستیاب">OPEN TO AI/ML ROLES &amp; FREELANCE PROJECTS</div>
     <div class="eyebrow">Muhammad Asad Akram — Lahore, Pakistan</div>
     <h1 class="chrome scramble" data-text="PORTFOLIO">PORTFOLIO</h1>
     <div class="hero-sub"><div class="role-box" id="roleBox">AI/ML ENGINEER</div></div>
@@ -266,6 +302,17 @@ footer{border-top:1px solid var(--line);padding:44px 0}
       <div class="stat"><b>100%</b><span>Pytest pass rate — Grain Market ERP</span></div>
       <div class="stat"><b>7-day</b><span>crop price forecasting with Scikit-Learn</span></div>
     </div>
+    <div class="gh-card rv">
+      <div>
+        <div class="gh-when">18 DEC 2026 · GITHUB.COM/HTTPSASAD</div>
+        <div class="gh-nums">
+          <div><b>26</b><span>public repos</span></div>
+          <div><b>2</b><span>followers</span></div>
+          <div><b>0</b><span>following</span></div>
+        </div>
+      </div>
+      <a class="btn" href="https://github.com/httpsasad" target="_blank" rel="noopener" data-en="VIEW PROFILE ↗" data-ur="پروفائل دیکھیں ↗">VIEW PROFILE ↗</a>
+    </div>
     <div class="about-grid">
       <p class="rv">I'm an <b>AI/ML Engineer</b> working across machine learning, NLP and computer vision — from raw, messy data cleaning all the way to deployed, monitored systems that real users touch every day.</p>
       <p class="rv">My core work includes <b>SMOTE for imbalanced data</b>, recall-tuned SVM / Random Forest / XGBoost ensembles, and <b>SHAP explainability</b> — alongside LLM agents and full-stack delivery with FastAPI, React and Flutter.</p>
@@ -293,13 +340,18 @@ footer{border-top:1px solid var(--line);padding:44px 0}
       </div>
       <p>Fourteen featured builds across computer vision, ML/NLP and full-stack agents — each with real metrics, honest limits and source on GitHub.</p>
     </div>
-    <div class="filters rv" id="filters">
-      <button class="fbtn active" data-filter="all">All<sup>14</sup></button>
-      <button class="fbtn" data-filter="cv">Computer Vision<sup>07</sup></button>
-      <button class="fbtn" data-filter="ml">ML &amp; NLP<sup>03</sup></button>
-      <button class="fbtn" data-filter="fs">Full-Stack &amp; Agents<sup>04</sup></button>
+    <div class="proj-tools rv">
+      <div class="filters" id="filters">
+        <button class="fbtn active" data-filter="all">All<sup>14</sup></button>
+        <button class="fbtn" data-filter="cv">Computer Vision<sup>07</sup></button>
+        <button class="fbtn" data-filter="ml">ML &amp; NLP<sup>03</sup></button>
+        <button class="fbtn" data-filter="fs">Full-Stack &amp; Agents<sup>04</sup></button>
+      </div>
+      <div class="search-box"><input id="projectSearch" type="search" placeholder="Search projects, tech, category…" data-en-ph="Search projects, tech, category…" data-ur-ph="پراجیکٹ تلاش کریں" aria-label="Search projects"></div>
+      <div class="proj-count" id="projectCount"><b>14</b> / 14 PROJECTS</div>
     </div>
     <div class="grid" id="projectGrid"></div>
+    <div class="no-results" id="noResults">No projects match that search — try a technology like “YOLO” or “FastAPI”.</div>
   </div>
 </section>
 
@@ -341,6 +393,24 @@ footer{border-top:1px solid var(--line);padding:44px 0}
           <div class="tags"><span class="tag">FastAPI</span><span class="tag">Flutter</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span></div>
         </div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow" data-en="PROCESS" data-ur="میرا طریقہ کار">PROCESS</div>
+        <h2 class="chrome scramble" data-text="HOW I WORK" data-en="HOW I WORK" data-ur="میرا طریقہ کار">HOW I WORK</h2>
+      </div>
+      <p>Four steps, in order — the model is step two, not step one.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step"><span class="num">01</span><h3>Understand the problem</h3><p>Users, data, and a clear definition of a good result — agreed before any model is chosen.</p></div>
+      <div class="step"><span class="num">02</span><h3>Build &amp; evaluate</h3><p>Clean data, then honest held-out measurement — including where the model fails, not just where it shines.</p></div>
+      <div class="step"><span class="num">03</span><h3>Deploy as a usable system</h3><p>API plus a real interface, containerised — so people can actually use it, not just read about it.</p></div>
+      <div class="step"><span class="num">04</span><h3>Document &amp; hand over</h3><p>Setup, decisions and known limits written down, so the next person can run and extend it.</p></div>
     </div>
   </div>
 </section>
@@ -422,6 +492,62 @@ footer{border-top:1px solid var(--line);padding:44px 0}
           <li>Software engineering foundations — data structures, databases, web and mobile development.</li>
           <li>Final-year focus on applied AI: IsharaAI, a Pakistan Sign Language recognition platform.</li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow" data-en="TEACHING &amp; MENTORING" data-ur="تدریس و رہنمائی">TEACHING &amp; MENTORING</div>
+        <h2 class="chrome scramble" data-text="TEACHING" data-en="TEACHING &amp; MENTORING" data-ur="تدریس و رہنمائی">TEACHING &amp; MENTORING</h2>
+      </div>
+      <p>I mentor a mixed-level AI/ML batch — complete beginners to advanced learners — through project-based learning: build something real, measure it honestly, ship it.</p>
+    </div>
+    <div class="teach-grid">
+      <div class="teach-card rv"><span class="num">/ 01</span><h3>AI/ML Mentoring</h3><p>From first notebooks to deployed systems, at a pace set by the student — concepts land because every one is tied to a build.</p><div class="tags"><span class="tag">MACHINE LEARNING</span><span class="tag">DEEP LEARNING</span><span class="tag">NLP</span></div></div>
+      <div class="teach-card rv"><span class="num">/ 02</span><h3>Project-Based Learning</h3><p>Tiered basic, intermediate and advanced projects, so every learner always has a next step that stretches without breaking.</p><div class="tags"><span class="tag">TIERED PROJECTS</span><span class="tag">BUILD GUIDES</span><span class="tag">EVALUATION RUBRICS</span></div></div>
+      <div class="teach-card rv"><span class="num">/ 03</span><h3>Internship Project Design</h3><p>ML, computer vision, app and web project sets with instructions, requirements, deliverables and clear assessment criteria.</p><div class="tags"><span class="tag">ML</span><span class="tag">COMPUTER VISION</span><span class="tag">APP DEVELOPMENT</span><span class="tag">WEB DEVELOPMENT</span></div></div>
+      <div class="teach-card rv"><span class="num">/ 04</span><h3>Code &amp; Model Reviews</h3><p>Checking for data leakage, honest metrics and real-user survival — with feedback specific enough to act on.</p><div class="tags"><span class="tag">CODE REVIEW</span><span class="tag">MODEL EVALUATION</span><span class="tag">FEEDBACK</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="eyebrow" data-en="QUESTIONS" data-ur="سوالات">QUESTIONS</div>
+        <h2 class="chrome scramble" data-text="BEFORE WE START" data-en="BEFORE WE START" data-ur="شروع کرنے سے پہلے">BEFORE WE START</h2>
+      </div>
+      <p>The things clients, employers and students usually ask first.</p>
+    </div>
+    <div class="acc rv" id="faqAccordion">
+      <div class="acc-item open">
+        <button class="acc-head"><span class="num">01</span><h3>What kind of projects do you take?</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div class="acc-body-in">Machine learning and NLP, computer vision, and LLM applications and agents — deployed behind FastAPI with a real interface people can use. The 14 projects above show the range, from sign-language recognition to ERPs and CCTV analytics.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="num">02</span><h3>Do you work remotely?</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div class="acc-body-in">Yes — I'm based in Lahore, Pakistan and work with clients and teams remotely. Calls for decisions, written updates for everything else, so progress is always visible.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="num">03</span><h3>Can you deploy to production?</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div class="acc-body-in">Yes — FastAPI services in Docker on cloud hosting, documented so your team can run them. The specifics depend on your data, traffic and infrastructure, and we settle them during scoping, before building starts.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="num">04</span><h3>Do you mentor students or teams?</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div class="acc-body-in">Yes — I mentor a mixed-level AI/ML batch with tiered projects and evaluation rubrics, and I run mentoring and code/model reviews for teams and classes as well.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="num">05</span><h3>How do we start?</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div class="acc-body-in">Use the contact form below or WhatsApp. We discuss the problem, the data and the scope first — approach and effort come after that, not before.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head"><span class="num">06</span><h3>What do you need from me?</h3><span class="plus">+</span></button>
+        <div class="acc-body"><div class="acc-body-in">A description of the problem, who the users are, and whatever data or examples already exist. A perfect dataset is not required — part of the work is finding out what the data can honestly support.</div></div>
       </div>
     </div>
   </div>
@@ -606,16 +732,35 @@ function bindQuickView(){
   $$(".qv",grid).forEach(function(b){b.addEventListener("click",function(){openModal(PROJECTS[+b.getAttribute("data-i")])})});
 }
 
-/* filters */
+/* filters + search */
+var activeFilter="all",searchQuery="";
+function projectMatches(p){
+  if(activeFilter!=="all"&&p.cat!==activeFilter)return false;
+  if(!searchQuery)return true;
+  var hay=(p.title+" "+p.label+" "+p.desc+" "+CATS[p.cat]+" "+p.tags.join(" ")).toLowerCase();
+  return searchQuery.split(/\s+/).every(function(w){return hay.indexOf(w)>-1});
+}
+function applyFilter(){
+  var cards=$$(".card",grid),shown=0;
+  PROJECTS.forEach(function(p,i){
+    var ok=projectMatches(p);
+    if(cards[i])cards[i].classList.toggle("hide",!ok);
+    if(ok)shown++;
+  });
+  $("#projectCount").innerHTML="<b>"+shown+"</b> / "+PROJECTS.length+" "+t("PROJECTS","پراجیکٹس");
+  $("#noResults").classList.toggle("show",shown===0);
+}
 $$("#filters .fbtn").forEach(function(btn){
   btn.addEventListener("click",function(){
     $$("#filters .fbtn").forEach(function(b){b.classList.remove("active")});
     btn.classList.add("active");
-    var f=btn.getAttribute("data-filter");
-    $$(".card",grid).forEach(function(c){
-      c.classList.toggle("hide",f!=="all"&&c.getAttribute("data-cat")!==f);
-    });
+    activeFilter=btn.getAttribute("data-filter");
+    applyFilter();
   });
+});
+$("#projectSearch").addEventListener("input",function(){
+  searchQuery=this.value.trim().toLowerCase();
+  applyFilter();
 });
 
 /* ============ MODAL ============ */
@@ -640,9 +785,11 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()
 /* ============ ACCORDION ============ */
 $$(".acc-item").forEach(function(item){
   var head=$(".acc-head",item),body=$(".acc-body",item);
+  if(item.classList.contains("open"))body.style.maxHeight=body.scrollHeight+"px";
   head.addEventListener("click",function(){
     var open=item.classList.contains("open");
-    $$(".acc-item").forEach(function(it){it.classList.remove("open");$(".acc-body",it).style.maxHeight="0px"});
+    var scope=item.parentElement;
+    $$(".acc-item",scope).forEach(function(it){it.classList.remove("open");$(".acc-body",it).style.maxHeight="0px"});
     if(!open){item.classList.add("open");body.style.maxHeight=body.scrollHeight+"px"}
   });
 });
@@ -655,10 +802,13 @@ $("#langBtn").addEventListener("click",function(){
     var v=el.getAttribute(lang==="ur"?"data-ur":"data-en");
     if(v)el.textContent=v;
   });
+  $$("[data-en-ph]").forEach(function(el){
+    var v=el.getAttribute(lang==="ur"?"data-ur-ph":"data-en-ph");
+    if(v)el.setAttribute("placeholder",v);
+  });
   document.documentElement.lang=(lang==="ur")?"ur":"en";
   renderProjects();
-  var active=$("#filters .fbtn.active");
-  if(active)active.click();
+  applyFilter();
 });
 
 /* ============ NAV / SCROLL ============ */
